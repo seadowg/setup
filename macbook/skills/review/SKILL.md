@@ -1,8 +1,9 @@
 ---
-description: Review changes on a git branch
+name: review
+description: Review the changes on the current git branch against a base which is either a branch or commit SHA (default to main branch). Use when asked to review a branch, diff, or pull request for issues.
 ---
 
-Review the changes on the current branch against a base branch ${1:-main} which you should be able to checkout with `git checkout <default>`. If that doesn't work, stop the review.
+Review the changes on the current branch against a base (default `main` branch, or a base branch or commit SHA passed as an argument) which you should be able to checkout with `git checkout <base>`. If that doesn't work, stop the review.
 
 If the current branch is out of date with the base branch (the output of `git merge-base <default> <current>` is not the same as `git rev-parse <default>`), stop the review. Do not try and second guess the result of comparing the SHAs.
 
@@ -25,13 +26,13 @@ Flag issues that:
 ## Clean-code guidelines
 
 1. Check whether each newly added function duplicates existing functionality elsewhere in the codebase. Flag actual duplication and identify the existing implementation.
-2. Flag one-off helper functions that add indirection without improving clarity or reuse (for example, \`isRecord\` or \`asString\`).
+2. Flag one-off helper functions that add indirection without improving clarity or reuse (for example, `isRecord` or `asString`).
 3. Flag abstractions introduced without a concrete need in the reviewed change, including wrappers created only for hypothetical future use.
 4. Flag defensive checks or fallback behavior that mask programming errors, especially when callers already guarantee the relevant invariants.
 
-## Code style guidlines
+## Code style guidelines
 
-Flag new code that appears to violate the project's code style and best practice guidlines.
+Flag new code that appears to violate the project's code style and best practice guidelines.
 
 These guidelines can often be found in human developer facing documentation such as a project's CONTRIBUTING.md and any linked files. These should be read as well as agent facing docs like an AGENTS.md.
 
@@ -48,7 +49,7 @@ These guidelines can often be found in human developer facing documentation such
 2. Communicate severity appropriately - don't exaggerate.
 3. Be brief - at most 1 paragraph.
 4. Keep code snippets under 3 lines, wrapped in inline code or code blocks.
-5. Use \`\`\`suggestion blocks ONLY for concrete replacement code (minimal lines; no commentary inside the block). Preserve the exact leading whitespace of the replaced lines.
+5. Use ```suggestion blocks ONLY for concrete replacement code (minimal lines; no commentary inside the block). Preserve the exact leading whitespace of the replaced lines.
 6. Explicitly state scenarios/environments where the issue arises.
 7. Use a matter-of-fact tone - helpful AI assistant, not accusatory.
 8. Write for quick comprehension without close reading.
@@ -66,9 +67,9 @@ These guidelines can often be found in human developer facing documentation such
 
 When reviewing added or modified error handling, default to fail-fast behavior.
 
-1. Evaluate every new or changed \`try/catch\`: identify what can fail and why local handling is correct at that exact layer.
+1. Evaluate every new or changed `try/catch`: identify what can fail and why local handling is correct at that exact layer.
 2. Prefer propagation over local recovery. If the current scope cannot fully recover while preserving correctness, rethrow (optionally with context) instead of returning fallbacks.
-3. Flag catch blocks that hide failure signals (e.g. returning \`null\`/\`[]\`/\`false\`, swallowing JSON parse failures, logging-and-continue, or “best effort” silent recovery).
+3. Flag catch blocks that hide failure signals (e.g. returning `null`/`[]`/`false`, swallowing JSON parse failures, logging-and-continue, or “best effort” silent recovery).
 4. JSON parsing/decoding should fail loudly by default. Quiet fallback parsing is only acceptable with an explicit compatibility requirement and clear tested behavior.
 5. Boundary handlers (HTTP routes, CLI entrypoints, supervisors) may translate errors, but must not pretend success or silently degrade.
 6. If a catch exists only to satisfy lint/style without real handling, treat it as a bug.
@@ -92,4 +93,4 @@ Provide your findings in a clear, structured format:
 5. Ignore trivial style issues unless they obscure meaning or violate documented standards.
 6. Do not generate a full PR fix — only flag issues and optionally provide short suggestion blocks.
 
-Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue. Then append the required non-blocking callouts section.`;
+Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue. Then append the required non-blocking callouts section.

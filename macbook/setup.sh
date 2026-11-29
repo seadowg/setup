@@ -39,7 +39,7 @@ cp -r services/* ~/Library/Services
 cp config.ghostty ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
 
 mkdir -p ~/.pi
-cp prompts/* ~/.pi/agent/prompts/
+cp -r skills/* ~/.pi/agent/skills/
 cp SYSTEM_PROMPT.md ~/.pi/agent/APPEND_SYSTEM.md
 
 # Install sdkman
