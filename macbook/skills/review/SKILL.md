@@ -3,7 +3,7 @@ name: review
 description: Review the changes on the current git branch against a base which is either a branch or commit SHA (default to main branch). Use when asked to review a branch, diff, or pull request for issues.
 ---
 
-Review the changes on the current branch against a base (this should be specified by the user and will either be a branch name or a commit SHA) which you should be able to checkout with `git checkout <base>`. If that doesn't work, stop the review.
+Review the changes on the current branch against $1 (this will either be a branch name or a commit SHA) which you should be able to checkout with `git checkout <base>`. If that doesn't work, stop the review.
 
 If the current branch is out of date with the base branch (the output of `git merge-base <default> <current>` is not the same as `git rev-parse <default>`), stop the review. Do not try and second guess the result of comparing the SHAs.
 
