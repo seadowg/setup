@@ -38,9 +38,8 @@ cp -r services/* ~/Library/Services
 # Copy config
 cp config.ghostty ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
 
-mkdir -p ~/.pi
-cp -r skills/* ~/.pi/agent/skills/
-cp SYSTEM_PROMPT.md ~/.pi/agent/APPEND_SYSTEM.md
+mkdir -p ~/.pi/agent/skills/seadowg
+cp -r skills/* ~/.pi/agent/skills/seadowg/
 
 # Install sdkman
 curl -s "https://get.sdkman.io" | bash
