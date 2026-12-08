@@ -1,5 +1,5 @@
 ---
-name: review
+name: seadowg-review
 description: Review the changes on the current git branch against a base which is either a branch or commit SHA (default to main branch). Use when asked to review a branch, diff, or pull request for issues.
 ---
 
