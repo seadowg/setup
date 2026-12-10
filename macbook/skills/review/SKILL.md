@@ -57,11 +57,10 @@ These guidelines can often be found in human developer facing documentation such
 
 ## Review priorities
 
-1. Surface critical non-blocking human callouts (migrations, dependency churn, auth/permissions, compatibility, destructive operations) at the end.
-2. Prefer simple, direct solutions over wrappers or abstractions without clear value.
-3. Treat back pressure handling as critical to system stability.
-4. Apply system-level thinking; flag changes that increase operational risk or on-call wakeups.
-5. Ensure that errors are always checked against codes or stable identifiers, never error messages.
+1. Prefer simple, direct solutions over wrappers or abstractions without clear value.
+2. Treat back pressure handling as critical to system stability.
+3. Apply system-level thinking; flag changes that increase operational risk or on-call wakeups.
+4. Ensure that errors are always checked against codes or stable identifiers, never error messages.
 
 ## Fail-fast error handling (strict)
 
@@ -93,4 +92,4 @@ Provide your findings in a clear, structured format:
 5. Ignore trivial style issues unless they obscure meaning or violate documented standards.
 6. Do not generate a full PR fix — only flag issues and optionally provide short suggestion blocks.
 
-Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue. Then append the required non-blocking callouts section.
+Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue. Do not add extra sections to the output.
