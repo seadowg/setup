@@ -65,12 +65,27 @@ Tag each finding with a priority level in the title:
 
 ## Output format
 
-Provide your findings in a clear, structured format:
+Your output must follow one of these exact structures — nothing before, nothing after, no extra sections (no summary of what you reviewed, no verification section, no "changes reviewed" section):
+
+With findings:
+
+```
+[Priority] file:line — Explanation of the issue.
+
+Verdict: "correct" or "needs attention"
+```
+
+Without findings (omit the findings entirely — do not write "no findings" or leave a placeholder):
+
+```
+Verdict: correct
+```
+
+Rules for the findings:
 1. List each finding with its priority tag, file location, and explanation.
 2. Findings must reference locations that overlap with the actual diff — don't flag pre-existing code.
 3. Keep line references as short as possible (avoid ranges over 5-10 lines; pick the most suitable subrange).
-4. Provide an overall verdict: "correct" (no blocking issues) or "needs attention" (has blocking issues).
-5. Ignore trivial style issues unless they obscure meaning or violate documented standards.
-6. Do not generate a full PR fix — only flag issues and optionally provide short suggestion blocks.
+4. Ignore trivial style issues unless they obscure meaning or violate documented standards.
+5. Do not generate a full PR fix — only flag issues and optionally provide short suggestion blocks.
 
-Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue. Do not add extra sections to the output.
+Output all findings the author would fix if they knew about them. If there are no qualifying findings, explicitly state the code looks good. Don't stop at the first finding - list every qualifying issue.
